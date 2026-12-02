@@ -121,6 +121,7 @@ resource "helm_release" "argocd" {
 							"controller.sync.timeout.seconds"="3600"
 							"server.insecure"="true"
 						}
+						styles=file("${path.module}/argocd-styles.css")
 					}
 					controller={
 						resources={
