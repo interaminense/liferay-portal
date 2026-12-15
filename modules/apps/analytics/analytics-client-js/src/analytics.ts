@@ -446,7 +446,10 @@ class Analytics {
 			}
 		);
 
-		const clonedContext = {...context};
+		const clonedContext: AnalyticsType.Context = {
+			...context,
+			sdkVersion: this.version,
+		};
 
 		for (const key in clonedContext) {
 			clonedContext[key] = String(clonedContext[key]).slice(
