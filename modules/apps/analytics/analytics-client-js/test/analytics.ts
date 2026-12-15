@@ -12,6 +12,7 @@ import {SegmentCachedData} from '../src/segment';
 import {Analytics as AnalyticsType} from '../src/types';
 import {
 	ANALYTICS_BATCH_SEGMENT_EXTERNAL_REFERENCE_CODES,
+	ANALYTICS_CLIENT_VERSION,
 	THREE_HOURS_IN_MILLISECONDS,
 } from '../src/utils/constants';
 import {getItem, setItem} from '../src/utils/storage';
@@ -71,6 +72,28 @@ describe('Analytics', () => {
 		Analytics.registerMiddleware(middleware);
 
 		expect(Analytics._getContext().channelId).toBe('5678');
+	});
+
+	it('sends sdkVersion in the context of an event', async () => {
+		let eventBatch: {[key: string]: any} = {};
+
+		fetchMock.hardReset();
+		fetchMock.mockGlobal();
+
+		fetchMock.route(/ac-server/i, ({options}) => {
+			eventBatch = JSON.parse(options.body as string);
+
+			return 200;
+		});
+
+		Analytics.send(
+			AnalyticsType.EventId.PageViewed,
+			AnalyticsType.ApplicationId.Page
+		);
+
+		await wait(FLUSH_INTERVAL * 2);
+
+		expect(eventBatch.context.sdkVersion).toBe(ANALYTICS_CLIENT_VERSION);
 	});
 
 	it('is exposed in the global scope', () => {
