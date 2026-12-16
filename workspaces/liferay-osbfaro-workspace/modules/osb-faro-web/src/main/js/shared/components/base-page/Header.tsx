@@ -9,7 +9,6 @@ import ClayLink from '@clayui/link';
 import ClayNavigationBar from '@clayui/navigation-bar';
 import ClayToolbar from '@clayui/toolbar';
 import getCN from 'classnames';
-import HttpLink from 'shared/components/HttpLink';
 import NotificationAlertList, {
 	useNotificationsAPI,
 } from '../NotificationAlertList';
@@ -300,7 +299,7 @@ const Actions: React.FC<IActionsProps> = ({actions = []}) => (
 	<div className="header-actions">
 		{actions.map(({displayType, label, onClick, redirectURL}, index) =>
 			redirectURL ? (
-				<HttpLink
+				<ClayLink
 					className={getCN(`btn btn-${displayType}`, 'ml-2')}
 					href={redirectURL}
 					key={index}
@@ -309,7 +308,7 @@ const Actions: React.FC<IActionsProps> = ({actions = []}) => (
 					<ClayIcon className="mr-2" symbol="shortcut" />
 
 					{label}
-				</HttpLink>
+				</ClayLink>
 			) : (
 				<ClayButton
 					className="ml-2"
