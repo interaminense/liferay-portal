@@ -1,11 +1,11 @@
 import * as breadcrumbs from 'shared/util/breadcrumbs';
 import AccountDropdown from 'shared/components/AccountDropdown';
 import BasePage from 'shared/components/base-page';
-import ClayLink from '@clayui/link';
 import DownloadCSVReport from 'shared/components/download-report/DownloadCSVReport';
 import DownloadPDFReport from 'shared/components/download-report/DownloadPDFReport';
 import ExperienceDropdown from '../components/ExperienceDropdown';
 import getCN from 'classnames';
+import HttpLink from 'shared/components/HttpLink';
 import Loading from 'shared/components/Loading';
 import PropTypes from 'prop-types';
 import React, {Suspense, useEffect, useState} from 'react';
@@ -99,11 +99,11 @@ function TouchpointProfile({className, renderContent, router, tabId}) {
 				<BasePage.Header.TitleSection
 					subtitle={
 						<TextTruncate title={decodedTouchpoint}>
-							<ClayLink href={decodedTouchpoint} target='_blank'>
+							<HttpLink href={decodedTouchpoint} target='_blank'>
 								{/* It should have double decode for cases when there are special characters */}
 
 								{getSafeDecodedURIComponent(decodedTouchpoint)}
-							</ClayLink>
+							</HttpLink>
 						</TextTruncate>
 					}
 					title={decodedTitle}

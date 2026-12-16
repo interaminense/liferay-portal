@@ -8,6 +8,7 @@ import CopyButton from 'shared/components/CopyButton';
 import DataValue from 'shared/components/DataValue';
 import EventCountPill from 'shared/components/EventCountPill';
 import getCN from 'classnames';
+import HttpLink from 'shared/components/HttpLink';
 import Loading from 'shared/components/Loading';
 import moment from 'moment';
 import React, {FC, useId, useState} from 'react';
@@ -169,8 +170,9 @@ const BecameKnownLabel: FC = () => (
 );
 
 const ExternalLink: FC<{url: string}> = ({url}) => (
-	<ClayLink
+	<HttpLink
 		className="subtitle align-items-center align-self-start d-inline-flex font-weight-normal mw-100 text-secondary"
+		fallback={<TextTruncate title={url} />}
 		href={url}
 		rel="noopener noreferrer"
 		target="_blank"
@@ -178,7 +180,7 @@ const ExternalLink: FC<{url: string}> = ({url}) => (
 		<TextTruncate title={url} />
 
 		<ClayIcon className="ml-2" fontSize={12} symbol="shortcut" />
-	</ClayLink>
+	</HttpLink>
 );
 
 /**

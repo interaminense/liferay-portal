@@ -91,6 +91,21 @@ export function removeUriQueryParam(href: string, ...names: string[]) {
 	return `${uri.pathname}${uri.search}`;
 }
 
+export function isHttpURL(value: unknown): boolean {
+	if (typeof value !== 'string') {
+		return false;
+	}
+
+	try {
+		const {protocol} = new URL(value);
+
+		return protocol === 'http:' || protocol === 'https:';
+	}
+	catch {
+		return false;
+	}
+}
+
 export function reloadPage() {
 	window.location.reload();
 }

@@ -4,6 +4,7 @@ import ClayLink from '@clayui/link';
 import DataValue from 'shared/components/DataValue';
 import ErrorDisplay from 'shared/components/ErrorDisplay';
 import FaroConstants from 'shared/util/constants';
+import HttpLink from 'shared/components/HttpLink';
 import React, {useMemo, useState} from 'react';
 import StatesRenderer from 'shared/components/states-renderer/StatesRenderer';
 import Table from 'shared/components/table';
@@ -272,25 +273,36 @@ const getTableColumns = ({accessors, rangeSelectors}: any, config: Config) => {
 		},
 		{
 			accessor: 'url',
-			cellRenderer: ({data}: any) => (
-				<td className="table-cell-expand">
-					<ClayLink
-						className="text-secondary text-truncate-inline"
+			cellRenderer: ({data}: any) => {
+				const touchpoint = (
+					<DataValue
+						format={(touchpoint: string) => (
+							<TextTruncate title={touchpoint} />
+						)}
+						value={data.touchpoint}
+					/>
+				);
 
-						// @ts-ignore
-						externalLink
-						href={data.touchpoint}
-						target="_blank"
-					>
-						<DataValue
-							format={(touchpoint: string) => (
-								<TextTruncate title={touchpoint} />
-							)}
-							value={data.touchpoint}
-						/>
-					</ClayLink>
-				</td>
-			),
+				return (
+					<td className="table-cell-expand">
+						<HttpLink
+							className="text-secondary text-truncate-inline"
+
+							// @ts-ignore
+							externalLink
+							fallback={
+								<span className="text-secondary text-truncate-inline">
+									{touchpoint}
+								</span>
+							}
+							href={data.touchpoint}
+							target="_blank"
+						>
+							{touchpoint}
+						</HttpLink>
+					</td>
+				);
+			},
 			className: 'table-cell-expand',
 			label: Liferay.Language.get('canonical-url'),
 			sortable: false,

@@ -1,5 +1,5 @@
 import ClayIcon from 'shared/components/Icon';
-import ClayLink from '@clayui/link';
+import HttpLink from 'shared/components/HttpLink';
 import React from 'react';
 import {
 	EMPTY_NODE_COLOR,
@@ -174,7 +174,7 @@ export const Node = ({
 						y={y - 22}
 					/>
 
-					<ClayLink
+					<HttpLink
 						data-tooltip-align="right"
 						href={payload.url}
 						target="_blank"
@@ -198,7 +198,7 @@ export const Node = ({
 								18
 							)}
 						</text>
-					</ClayLink>
+					</HttpLink>
 				</>
 			)}
 		</Layer>

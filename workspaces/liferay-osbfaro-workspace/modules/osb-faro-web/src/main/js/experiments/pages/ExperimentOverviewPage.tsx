@@ -1,8 +1,8 @@
 import * as breadcrumbs from 'shared/util/breadcrumbs';
 import BasePage from 'shared/components/base-page';
-import ClayLink from '@clayui/link';
 import DeleteExperimentModal from 'experiments/components/modals/DeleteExperimentModal';
 import ErrorPage from 'shared/pages/ErrorPage';
+import HttpLink from 'shared/components/HttpLink';
 import React, {useState} from 'react';
 import StatesRenderer from 'shared/components/states-renderer/StatesRenderer';
 import TestTrafficCard from 'experiments/components/test-traffic/TestTrafficCard';
@@ -148,7 +148,7 @@ const ExperimentOverviewContent = ({status}: {status: string}) => {
 											data.experiment.pageURL
 										)}
 									>
-										<ClayLink
+										<HttpLink
 											href={getSafeDecodedURIComponent(
 												data.experiment.pageURL
 											)}
@@ -157,7 +157,7 @@ const ExperimentOverviewContent = ({status}: {status: string}) => {
 											{getSafeDecodedURIComponent(
 												data.experiment.pageURL
 											)}
-										</ClayLink>
+										</HttpLink>
 									</TextTruncate>
 								}
 								title={data.experiment.name}
