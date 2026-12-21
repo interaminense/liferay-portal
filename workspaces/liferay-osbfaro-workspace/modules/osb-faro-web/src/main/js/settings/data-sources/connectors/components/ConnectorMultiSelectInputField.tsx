@@ -44,7 +44,8 @@ export const ConnectorMultiSelectInputField: React.FC<
 	);
 
 	const isWaitingForDependencies =
-		!dataSourceId && Object.values(dependencyValues).some((value) => !value);
+		!dataSourceId &&
+		Object.values(dependencyValues).some((value) => !value);
 
 	const {hasOptionsError, isLoadingOptions, options} =
 		useConnectorInputOptions({
@@ -61,7 +62,8 @@ export const ConnectorMultiSelectInputField: React.FC<
 	const selectedValues = splitInputValue(inputValues[input.key]);
 
 	const isEnteringValues =
-		!isLoadingOptions && (hasOptionsError || (!!options && !options.length));
+		!isLoadingOptions &&
+		(hasOptionsError || (!!options && !options.length));
 
 	const getHelpText = () => {
 		if (isWaitingForDependencies) {
@@ -101,7 +103,9 @@ export const ConnectorMultiSelectInputField: React.FC<
 				allowsCustomLabel={isEnteringValues}
 				clearAllTitle={Liferay.Language.get('clear-all')}
 				closeButtonAriaLabel={Liferay.Language.get('remove-x')}
-				disabled={disabled || isWaitingForDependencies || isLoadingOptions}
+				disabled={
+					disabled || isWaitingForDependencies || isLoadingOptions
+				}
 				id={name}
 				items={selectedValues.map((value) => ({
 					label:

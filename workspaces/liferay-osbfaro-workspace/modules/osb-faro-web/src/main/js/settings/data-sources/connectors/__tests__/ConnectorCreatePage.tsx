@@ -214,7 +214,10 @@ describe('ConnectorCreatePage', () => {
 			(fetchConnector as jest.Mock).mockResolvedValue(G2);
 
 			render(
-				<ConnectorCreatePage groupId="23" providerType={G2.providerType} />,
+				<ConnectorCreatePage
+					groupId="23"
+					providerType={G2.providerType}
+				/>,
 				{wrapper: WorkspacePage}
 			);
 
@@ -231,7 +234,10 @@ describe('ConnectorCreatePage', () => {
 			);
 
 			render(
-				<ConnectorCreatePage groupId="23" providerType={G2.providerType} />,
+				<ConnectorCreatePage
+					groupId="23"
+					providerType={G2.providerType}
+				/>,
 				{wrapper: WorkspacePage}
 			);
 
@@ -248,7 +254,10 @@ describe('ConnectorCreatePage', () => {
 			(fetchConnectorInputOptions as jest.Mock).mockResolvedValue([]);
 
 			render(
-				<ConnectorCreatePage groupId="23" providerType={G2.providerType} />,
+				<ConnectorCreatePage
+					groupId="23"
+					providerType={G2.providerType}
+				/>,
 				{wrapper: WorkspacePage}
 			);
 
@@ -268,7 +277,10 @@ describe('ConnectorCreatePage', () => {
 			);
 
 			render(
-				<ConnectorCreatePage groupId="23" providerType={G2.providerType} />,
+				<ConnectorCreatePage
+					groupId="23"
+					providerType={G2.providerType}
+				/>,
 				{wrapper: WorkspacePage}
 			);
 
@@ -489,7 +501,10 @@ describe('ConnectorCreatePage', () => {
 			);
 
 			render(
-				<ConnectorCreatePage groupId="23" providerType={G2.providerType} />,
+				<ConnectorCreatePage
+					groupId="23"
+					providerType={G2.providerType}
+				/>,
 				{wrapper: WorkspacePage}
 			);
 
@@ -511,7 +526,10 @@ describe('ConnectorCreatePage', () => {
 			);
 
 			render(
-				<ConnectorCreatePage groupId="23" providerType={G2.providerType} />,
+				<ConnectorCreatePage
+					groupId="23"
+					providerType={G2.providerType}
+				/>,
 				{wrapper: WorkspacePage}
 			);
 
@@ -538,7 +556,10 @@ describe('ConnectorCreatePage', () => {
 			(fetchConnectorInputOptions as jest.Mock).mockResolvedValue([]);
 
 			render(
-				<ConnectorCreatePage groupId="23" providerType={G2.providerType} />,
+				<ConnectorCreatePage
+					groupId="23"
+					providerType={G2.providerType}
+				/>,
 				{wrapper: WorkspacePage}
 			);
 
