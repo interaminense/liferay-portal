@@ -2236,8 +2236,8 @@ public class ContactsEngineClientImpl
 
 	@Override
 	public List<Map<String, Object>> getConnectorInputOptions(
-		FaroProject faroProject, String providerType, String inputKey,
-		String dataSourceId, Map<String, String> inputs) {
+		FaroProject faroProject, String dataSourceId, String inputKey,
+		Map<String, String> inputs, String providerType) {
 
 		Map<String, Object> uriVariables = getUriVariables(faroProject);
 

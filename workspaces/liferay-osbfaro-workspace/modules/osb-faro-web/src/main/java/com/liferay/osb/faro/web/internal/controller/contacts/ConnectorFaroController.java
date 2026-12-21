@@ -52,16 +52,16 @@ public class ConnectorFaroController extends BaseFaroController {
 	@RolesAllowed(RoleConstants.SITE_ADMINISTRATOR)
 	public List<Map<String, Object>> getConnectorInputOptions(
 			@PathParam("groupId") long groupId,
-			@PathParam("providerType") String providerType,
-			@PathParam("inputKey") String inputKey,
 			@FormParam("dataSourceId") String dataSourceId,
+			@PathParam("inputKey") String inputKey,
 			@DefaultValue(StringPool.BLANK) @FormParam("inputs") FaroParam
-				<Map<String, String>> inputsFaroParam)
+				<Map<String, String>> inputsFaroParam,
+			@PathParam("providerType") String providerType)
 		throws Exception {
 
 		return contactsEngineClient.getConnectorInputOptions(
 			faroProjectLocalService.getFaroProjectByGroupId(groupId),
-			providerType, inputKey, dataSourceId, inputsFaroParam.getValue());
+			dataSourceId, inputKey, inputsFaroParam.getValue(), providerType);
 	}
 
 	@GET

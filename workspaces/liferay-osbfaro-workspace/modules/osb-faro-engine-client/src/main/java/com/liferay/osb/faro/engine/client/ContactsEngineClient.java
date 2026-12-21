@@ -434,8 +434,8 @@ public interface ContactsEngineClient {
 		FaroProject faroProject, String providerType);
 
 	public List<Map<String, Object>> getConnectorInputOptions(
-		FaroProject faroProject, String providerType, String inputKey,
-		String dataSourceId, Map<String, String> inputs);
+		FaroProject faroProject, String dataSourceId, String inputKey,
+		Map<String, String> inputs, String providerType);
 
 	public List<Map<String, Object>> getConnectors(FaroProject faroProject);
 

@@ -72,33 +72,33 @@ public class ConnectorFaroControllerTest {
 
 	@Test
 	public void testGetConnectorInputOptions() throws Exception {
+		List<Map<String, Object>> connectorInputOptions = List.of(
+			HashMapBuilder.<String, Object>put(
+				RandomTestUtil.randomString(), RandomTestUtil.randomString()
+			).put(
+				RandomTestUtil.randomString(), RandomTestUtil.randomString()
+			).build());
 		String dataSourceId = RandomTestUtil.randomString();
 		String inputKey = RandomTestUtil.randomString();
 		Map<String, String> inputs = HashMapBuilder.put(
 			RandomTestUtil.randomString(), RandomTestUtil.randomString()
 		).build();
-		List<Map<String, Object>> options = List.of(
-			HashMapBuilder.<String, Object>put(
-				"label", RandomTestUtil.randomString()
-			).put(
-				"value", RandomTestUtil.randomString()
-			).build());
 		String providerType = RandomTestUtil.randomString();
 
 		Mockito.when(
 			_contactsEngineClient.getConnectorInputOptions(
-				_faroProject, providerType, inputKey, dataSourceId, inputs)
+				_faroProject, dataSourceId, inputKey, inputs, providerType)
 		).thenReturn(
-			options
+			connectorInputOptions
 		);
 
 		long groupId = RandomTestUtil.randomLong();
 
 		Assert.assertSame(
-			options,
+			connectorInputOptions,
 			_connectorFaroController.getConnectorInputOptions(
-				groupId, providerType, inputKey, dataSourceId,
-				new FaroParam<>(inputs)));
+				groupId, dataSourceId, inputKey, new FaroParam<>(inputs),
+				providerType));
 
 		Mockito.verify(
 			_faroProjectLocalService

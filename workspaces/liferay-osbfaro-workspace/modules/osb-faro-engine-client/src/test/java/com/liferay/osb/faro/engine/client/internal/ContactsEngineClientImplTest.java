@@ -188,8 +188,8 @@ public class ContactsEngineClientImplTest {
 		String providerType = RandomTestUtil.randomString();
 
 		_contactsEngineClientImpl.getConnectorInputOptions(
-			_faroProject, providerType, inputKey, String.valueOf(dataSourceId),
-			inputs);
+			_faroProject, String.valueOf(dataSourceId), inputKey, inputs,
+			providerType);
 
 		Assert.assertEquals(
 			HashMapBuilder.<String, Object>put(
@@ -205,7 +205,7 @@ public class ContactsEngineClientImplTest {
 		// Without a data source
 
 		_contactsEngineClientImpl.getConnectorInputOptions(
-			_faroProject, providerType, inputKey, null, inputs);
+			_faroProject, null, inputKey, inputs, providerType);
 
 		Map<?, ?> map = (Map<?, ?>)_object;
 
