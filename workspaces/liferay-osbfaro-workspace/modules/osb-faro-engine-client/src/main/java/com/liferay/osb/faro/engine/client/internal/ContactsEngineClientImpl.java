@@ -2235,6 +2235,35 @@ public class ContactsEngineClientImpl
 	}
 
 	@Override
+	public List<Map<String, Object>> getConnectorInputOptions(
+		FaroProject faroProject, String providerType, String inputKey,
+		String dataSourceId, Map<String, String> inputs) {
+
+		Map<String, Object> uriVariables = getUriVariables(faroProject);
+
+		uriVariables.put("inputKey", inputKey);
+		uriVariables.put("providerType", providerType);
+
+		return post(
+			faroProject, Rels.CONNECTOR_INPUT_OPTIONS,
+			HashMapBuilder.<String, Object>put(
+				"dataSourceId",
+				() -> {
+					if (Validator.isNull(dataSourceId)) {
+						return null;
+					}
+
+					return GetterUtil.getLong(dataSourceId);
+				}
+			).put(
+				"inputs", inputs
+			).build(),
+			new ParameterizedTypeReference<List<Map<String, Object>>>() {
+			},
+			uriVariables);
+	}
+
+	@Override
 	public List<Map<String, Object>> getConnectors(FaroProject faroProject) {
 		return get(
 			faroProject, Rels.CONNECTORS,
@@ -2964,22 +2993,6 @@ public class ContactsEngineClientImpl
 			new TypeReference<List<Field>>() {
 			},
 			uriVariablesList);
-	}
-
-	@Override
-	public List<Map<String, Object>> getG2Products(
-		FaroProject faroProject, String apiToken, String dataSourceId) {
-
-		return post(
-			faroProject, Rels.G2_PRODUCTS,
-			HashMapBuilder.<String, Object>put(
-				"apiToken", apiToken
-			).put(
-				"dataSourceId", dataSourceId
-			).build(),
-			new ParameterizedTypeReference<List<Map<String, Object>>>() {
-			},
-			getUriVariables(faroProject));
 	}
 
 	@Override
