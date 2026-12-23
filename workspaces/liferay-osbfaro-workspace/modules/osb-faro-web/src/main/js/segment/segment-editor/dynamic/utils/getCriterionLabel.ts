@@ -225,14 +225,28 @@ function getOccurrenceParts(
 	];
 }
 
+const EVENT_WORDING = {
+	accountVerb: Liferay.Language.get('at-least-one-individual-who-triggered'),
+	attributeLabel: Liferay.Language.get('where-event-attribute').toLowerCase(),
+	verb: Liferay.Language.get('triggered').toLowerCase(),
+};
+
+const INDIVIDUAL_ACTIVITY_WORDING = {
+	accountVerb: Liferay.Language.get('at-least-one-individual-who-performed'),
+	attributeLabel: Liferay.Language.get(
+		'where-activity-attribute'
+	).toLowerCase(),
+	verb: Liferay.Language.get('performed').toLowerCase(),
+};
+
 /**
  * The "where event attribute fileName contains "report"" part of an event or a
  * behavior.
  */
 function getAttributeFilterParts(
 	valueIMap: CustomValue,
-	referencedEntities: ReferencedEntities = Map(),
-	label: string = Liferay.Language.get('where-event-attribute')
+	label: string,
+	referencedEntities: ReferencedEntities = Map()
 ): Part[] {
 	const attributeCriterionIMap = getFilterCriterionIMapByPropertyNamePrefix(
 		valueIMap,
@@ -251,7 +265,7 @@ function getAttributeFilterParts(
 	}
 
 	return [
-		label.toLowerCase(),
+		label,
 		labels.displayName,
 		labels.operatorLabel,
 		labels.displayValue,
@@ -273,23 +287,15 @@ function getActivityLabelParts(
 	const {operatorName, value} = criterion;
 	const {label, type} = property;
 
-	const isIndividualActivity = type === PropertyTypes.IndividualActivity;
-
-	let verb = Liferay.Language.get('triggered').toLowerCase();
-
-	if (segmentCategory === SegmentCategories.Account) {
-		verb = isIndividualActivity
-			? Liferay.Language.get('at-least-one-individual-who-performed')
-			: Liferay.Language.get('at-least-one-individual-who-triggered');
-	}
-	else if (isIndividualActivity) {
-		verb = Liferay.Language.get('performed').toLowerCase();
-	}
+	const {accountVerb, attributeLabel, verb} =
+		type === PropertyTypes.IndividualActivity
+			? INDIVIDUAL_ACTIVITY_WORDING
+			: EVENT_WORDING;
 
 	const parts: Part[] = [
 		getSegmentCategoryLabel(segmentCategory),
 		getOperatorLabel(operatorName ?? '', type),
-		verb,
+		segmentCategory === SegmentCategories.Account ? accountVerb : verb,
 		label,
 	];
 
@@ -299,9 +305,7 @@ function getActivityLabelParts(
 
 	const valueIMap = value;
 
-	const isBehavior = type === PropertyTypes.Behavior;
-
-	if (isBehavior) {
+	if (type === PropertyTypes.Behavior) {
 		parts.push(...getBehaviorTargetParts(valueIMap, referencedEntities));
 	}
 
@@ -309,9 +313,9 @@ function getActivityLabelParts(
 		parts.push(
 			...getOccurrenceParts(
 				valueIMap,
-				isBehavior || isIndividualActivity
-					? getFilterCriterionIMapByPropertyName(valueIMap, 'day')
-					: getFilterCriterionIMap(valueIMap, 2)
+				type === PropertyTypes.Event
+					? getFilterCriterionIMap(valueIMap, 2)
+					: getFilterCriterionIMapByPropertyName(valueIMap, 'day')
 			)
 		);
 	}
@@ -320,10 +324,8 @@ function getActivityLabelParts(
 		...parts,
 		...getAttributeFilterParts(
 			valueIMap,
-			referencedEntities,
-			isIndividualActivity
-				? Liferay.Language.get('where-activity-attribute')
-				: undefined
+			attributeLabel,
+			referencedEntities
 		),
 	];
 }
